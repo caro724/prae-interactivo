@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora la RA - EcoAventura</title>
+    <link rel="stylesheet" href="explora.css"> 
+    <link rel="stylesheet" href="accesibilidad.css">
+
+</head>
+<body>
+
+    <header class="header header-naranja">
+        <a href="index.html">
+            <img src="img/ZarigüellaActualizado_19_Abril.png" alt="Logo" class="logo">
+        </a>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="curiosea.html">Curiosea</a></li>
+                <li><a href="explora.html" class="activo-menu">Explora</a></li>
+                <li><a href="diviertete.html">Diviértete</a></li>
+                <li><a href="perfil.html">Mi Perfil</a></li>
+            </ul>
+        </nav>
+
+        <div class="acciones-header">
+
+            <button class="menu-hamburguesa" onclick="abrirMenu()">
+            ☰
+            </button>
+
+            <button class="btn-accesibilidad" onclick="abrirAccesibilidad()">
+            <img src="iconos/accessibility.png" alt="Accesibilidad">
+            </button>
+
+        </div>
+    </header>
+
+    <main class="hero-explora">
+        <h1 class="titulo-explora">¡Exploremos Juntos la RA!</h1>
+
+        <div class="contenido-explora">
+            <div class="columna-izquierda">
+    <a class="qr" href="https://actividad-6-vision-computador.vercel.app/" target="_blank" rel="noopener noreferrer">
+        Explorar realidad aumentada
+    </a>
+
+    <p>Haz clic aquí para explorar la Realidad Aumentada.</p>
+</div>
+
+                
+        </div>
+    </main>
+
+    
+
+    
+
+                
+                
+                
+    </div>
+
+    <div id="popup-accesibilidad" class="popup">
+        <div class="popup-contenido">
+            <span class="cerrar" onclick="cerrarAccesibilidad()">✖</span>
+            <div class="opciones">
+                <div class="opcion"><h2>A+</h2><p>Aumentar letra</p></div>
+                <div class="opcion"><h2>A-</h2><p>Disminuir letra</p></div>
+                <div class="opcion"><div class="icono contraste"></div><p>Contraste</p></div>
+                <div class="opcion"><img src="iconos/book_828370.png" alt="Dislexia"><p>Dislexia</p></div>
+                <div class="opcion"><img src="iconos/ear_748202.png" alt="Lector"><p>Lector</p></div>
+                <div class="opcion"><img src="iconos/eye_4126162.png" alt="Daltonismo"><p>Daltonismo</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>
+            <p>Institución Educativa Rafael J. Mejía</p>
+            <p>Sabaneta, Antioquia, Colombia</p>
+            <p>www.rafaeljmejia.master2000.net</p>
+        </div>
+
+        <div>
+            <p>Acerca de nosotros</p>
+            <p>Política de privacidad | Tratamiento de datos</p>
+        </div>
+
+        <div>
+            <p>© 2026 - Grupo 8</p>
+            <p>Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+
+        //menu hamburguesa
+
+        function abrirMenu(){
+
+        document.querySelector(".nav-menu").classList.toggle("activo");
+
+        }
+
+        // Accesibilidad
+        function abrirAccesibilidad() {
+            document.getElementById("popup-accesibilidad").style.display = "flex";
+        }
+        function cerrarAccesibilidad() {
+            document.getElementById("popup-accesibilidad").style.display = "none";
+        }
+
+        
+
+        // Cerrar al hacer clic fuera de los pop-ups
+        window.onclick = function(event) {
+           
+            if (event.target == acc) cerrarAccesibilidad();
+        }
+
+     // qr
+        function abrirqr() {
+            window.location.href = "explora2.html"
+        }
+    </script>
+    <script src="accesibilidad.js"></script>
+
+
+</body>
+</html>

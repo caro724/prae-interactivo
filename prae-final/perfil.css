@@ -1,0 +1,292 @@
+.hero-perfil{
+
+    margin-top:100px;
+    padding:30px;
+
+}
+
+.contenedor-perfil{
+
+    display:grid;
+    grid-template-columns:320px minmax(0, 1fr);
+    gap:35px;
+    max-width:1200px;
+    margin:auto;
+    align-items:stretch;
+
+}
+
+/*==========================
+PANEL IZQUIERDO
+==========================*/
+
+.panel-avatar{
+
+    flex:0 0 320px;
+
+    box-sizing:border-box;
+
+    border:4px solid #19A7FF;
+
+    background-color: rgba(25, 167, 255, 0.6);
+
+    border-radius:20px;
+
+    padding:25px 15px;
+
+    text-align:center;
+
+}
+
+.avatar-principal{
+
+    width:180px;
+
+    margin-bottom:20px;
+
+}
+
+.panel-avatar h2{
+
+    font-size:28px;
+
+    margin-bottom:20px;
+
+}
+
+.lista-avatares{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.lista-avatares img{
+
+    width:70px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.lista-avatares img:hover{
+
+    transform:scale(1.1);
+
+}
+
+/*==========================
+PANEL DERECHO
+==========================*/
+
+.panel-info{
+
+    flex:1;
+
+    display:flex;
+
+    min-width:0;
+
+}
+.info-usuario{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    border:4px solid #9AA400;
+
+    background-color: rgba(124, 140, 3, 0.5);
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-sizing:border-box;
+
+    min-height:450px;
+
+}
+.info-usuario h1{
+
+    font-size:36px;
+
+    margin-bottom:15px;
+
+}
+
+.info-usuario p{
+
+    font-size:22px;
+
+    overflow-wrap:anywhere;
+
+}
+
+/*==========================
+ESTADÍSTICAS
+==========================*/
+
+.estadisticas{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    border:4px solid #F28705;
+
+     background-color: rgba(242, 135, 5, 0.5);
+
+    border-radius:15px;
+
+    padding:35px;
+
+}
+
+.progreso,
+.xp{
+
+    width:45%;
+
+}
+
+.progreso h2,
+.xp h2{
+
+    margin-bottom:30px;
+
+}
+
+.fila{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:28px;
+
+    font-size:24px;
+
+}
+
+.xp p{
+
+    margin-bottom:25px;
+
+    font-size:24px;
+
+}
+
+.mariposa-perfil{
+
+    position:absolute;
+
+    width:130px;
+
+    top:-40px;
+
+    right:-30px;
+
+}
+
+/* BIENVENIDA DEL ESTUDIANTE */
+
+.titulo-bienvenida {
+    font-size: 30px;
+    color: #3D5200;
+    margin-bottom: 35px;
+    line-height: 1.3;
+}
+
+.datos-estudiante {
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.datos-estudiante h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #263B18;
+}
+
+.datos-estudiante p {
+    font-size: 19px;
+    color: #263B18;
+}
+
+.mensaje-bienvenida {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #263B18;
+}
+
+
+
+@media(max-width:768px){
+
+.contenedor-perfil{
+
+    grid-template-columns:1fr;
+
+}
+.panel-avatar{
+
+    width:100%;
+
+}
+
+.estadisticas{
+
+    flex-direction:column;
+
+    gap:40px;
+
+}
+
+.progreso,
+.xp{
+
+    width:100%;
+
+}
+
+.mariposa-perfil{
+
+    position:static;
+
+    width:90px;
+
+    margin:20px auto 0;
+
+    display:block;
+
+}
+
+.avatar-principal{
+
+    width:150px;
+
+}
+
+.lista-avatares{
+
+    grid-template-columns:repeat(3,80px);
+
+    justify-content:center;
+
+}
+
+}

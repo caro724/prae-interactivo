@@ -1,0 +1,214 @@
+
+/* =====================================
+   ACCESIBILIDAD - PRAE INTERACTIVO
+===================================== */
+
+/* Ventana principal */
+#popup-accesibilidad {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 15px;
+}
+
+#popup-accesibilidad.activo {
+    display: flex;
+}
+
+/* Contenedor azul */
+#popup-accesibilidad .popup-contenido {
+    background: #12A3F7;
+    width: min(100%, 340px);
+    padding: 25px 20px;
+    border-radius: 15px;
+    position: relative;
+    text-align: center;
+    color: #000;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Botón cerrar */
+#popup-accesibilidad .cerrar {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #000;
+    font-size: 27px;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+}
+
+/* Organización de las opciones */
+#popup-accesibilidad .opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Botones de accesibilidad */
+#popup-accesibilidad .opcion {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    color: #000;
+    cursor: pointer;
+    font-family: inherit;
+    min-height: 105px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#popup-accesibilidad .opcion:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.04);
+}
+
+#popup-accesibilidad .opcion:focus-visible,
+#popup-accesibilidad .cerrar:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+}
+
+#popup-accesibilidad .opcion[aria-pressed="true"] {
+    background: #ffffff;
+    border-color: #000;
+}
+
+/* Iconos */
+#popup-accesibilidad .opcion img,
+#popup-accesibilidad .icono {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin: 0;
+}
+
+#popup-accesibilidad .contraste {
+    background: linear-gradient(to right, #000 50%, #fff 50%);
+    border: 3px solid #000;
+    border-radius: 50%;
+}
+
+/* Letras A+ y A- */
+#popup-accesibilidad .accesibilidad-simbolo {
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Texto de las opciones */
+#popup-accesibilidad .accesibilidad-texto {
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+/* =====================================
+   AUMENTAR Y DISMINUIR LETRA
+===================================== */
+
+body.prae-texto-escalado * {
+    font-size: calc(
+        var(--prae-font-original, 16px) *
+        var(--prae-font-scale, 1)
+    ) !important;
+}
+
+/* =====================================
+   MODO DE ALTO CONTRASTE
+===================================== */
+
+body.prae-alto-contraste {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+body.prae-alto-contraste *:not(img):not(video):not(iframe):not(svg) {
+    color: #fff !important;
+    background-color: #000 !important;
+    border-color: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body.prae-alto-contraste a,
+body.prae-alto-contraste button {
+    background-color: #ffff00 !important;
+    color: #000 !important;
+    border: 2px solid #fff !important;
+}
+
+body.prae-alto-contraste input,
+body.prae-alto-contraste textarea {
+    background: #fff !important;
+    color: #000 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+/* =====================================
+   TIPOGRAFÍA MÁS LEGIBLE
+===================================== */
+
+body.prae-dislexia,
+body.prae-dislexia * {
+    font-family: Arial, Verdana, sans-serif !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.7 !important;
+    word-spacing: 0.08em;
+}
+
+/* =====================================
+   APOYO PARA DALTONISMO
+===================================== */
+
+body.prae-daltonismo a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+}
+
+body.prae-daltonismo button,
+body.prae-daltonismo .btn,
+body.prae-daltonismo input {
+    border: 2px solid currentColor !important;
+}
+
+body.prae-daltonismo .activo-menu {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   AJUSTES PARA CELULARES
+===================================== */
+
+@media (max-width: 480px) {
+
+    #popup-accesibilidad .popup-contenido {
+        width: 95%;
+        padding: 25px 15px;
+    }
+
+    #popup-accesibilidad .opciones {
+        gap: 10px;
+    }
+
+    #popup-accesibilidad .opcion {
+        min-height: 95px;
+    }
+}
